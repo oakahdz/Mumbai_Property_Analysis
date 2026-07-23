@@ -4,7 +4,7 @@ import L from "leaflet";
 import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
-
+import { useMemo } from "react";
 import "leaflet/dist/leaflet.css";
 import './App.css';
 
@@ -285,10 +285,15 @@ export default function App() {
   }, []);
 
   // Create a map of all properties for lookup
-  const allPropertiesMap = {};
-  allProperties.forEach(p => {
-    allPropertiesMap[`${p.property_type}-${p.id}`] = p;
+  const allPropertiesMap = useMemo(() => {
+  const map = {};
+
+  allProperties.forEach((p) => {
+    map[`${p.property_type}-${p.id}`] = p;
   });
+
+  return map;
+}, [allProperties]);
 
   let properties = [];
   if (filterType === 'villas') {
@@ -330,7 +335,7 @@ export default function App() {
   // Mumbai bounds (approx)
   const mumbaiBounds = [
     [18.8, 72.7],
-    [19.5, 73.0]
+    [20.5, 74.0]
   ];
 
   const getMarkerIcon = (propertyType, isSelected = false) => {

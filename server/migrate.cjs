@@ -52,7 +52,7 @@ db.exec(createTableSQL, (err) => {
 
 // Load JSON data into database
 function loadData() {
-  const dataDir = path.join(__dirname, '../src/data');
+  const DATA_DIR = path.join(__dirname, "data");
   const dataFiles = [
     'properties_ready_for_heatmap.json',
     'properties_flat_geocoded.json',
